@@ -1,0 +1,67 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #DE9797;
+  text-align: center;
+  padding-top: 50px;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#btnSi {
+  background-color: #DE3552;
+  color: white;
+}
+
+#btnNo {
+  background-color: #807878;
+}
+
+button:hover {
+  transform: scale(1.7);
+  transition: 0.3s;
+}
+
+#btnSi:hover {
+  background-color: #DA17F7F;
+}
+}
+
+#btnNo:hover {
+  background-color: #DA17F7F;
+}
+button {
+  transition: all 0.3s ease;
+}
+
+
+#pantallaJuego {
+  display: none;
+}
+
+#zonaJuego {
+  position: relative;
+  width: 400px;
+  height: 300px;
+  margin: 20px auto;
+  background: #ffe6f0;
+  border-radius: 15px;
+}
+
+#objetivo {
+  position: absolute;
+  font-size: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+
+
+

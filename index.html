@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="Estilo.css">
+  <title>Te amo, mi pato 💞</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- Pantalla 1: Invitación -->
+<div id="pantallaInicio">
+  <h1>Hola guapo 💖</h1>
+  <p>¿Quisieras jugar un mini juego conmigo?</p>
+
+  <button id="btnSi">Sí</button>
+  <button id="btnNo">No</button>
+
+  <p id="mensaje"></p>
+
+</div>
+
+<!-- Pantalla 2: Juego -->
+<div id="pantallaJuego" style="display: none;">
+  <h2>Atrápame</h2>
+  <p>Haz clic en el murcielaguito 🦇</p>
+
+  <div id="zonaJuego">
+    <button id="objetivo">🦇</button>
+  </div>
+</div>
+
+
+
+<!-- Pantalla 3: Premio -->
+<div id="pantallaPremio" style="display: none;">
+  <h2>🎉 Felicidades</h2>
+  <p>Te has ganado un premio</p>
+
+  <button class="cita">✈️ Mini paseito</button>
+  <button class="cita">🍽️ Cita en mirador nocturno </button>
+  <button class="cita">🌅 Plan por la ciudad</button>
+</div>
+
+<!-- Pantalla 4: Cupón -->
+<div id="pantallaCupon" style="display: none;">
+  <h2>💌 Cupón Especial</h2>
+  <p id="mensajeFinal"></p>
+</div>
+
+
+</body>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ---- PANTALLAS ----
+  const inicio = document.getElementById("pantallaInicio");
+  const juego = document.getElementById("pantallaJuego");
+  const zonaJuego = document.getElementById("zonaJuego");
+  const premio = document.getElementById("pantallaPremio");
+  const cupon = document.getElementById("pantallaCupon");
+
+  // ---- BOTONES INICIALES ----
+  const btnSi = document.getElementById("btnSi");
+  const btnNo = document.getElementById("btnNo");
+  const mensaje = document.getElementById("mensaje");
+  const mensajeFinal = document.getElementById("mensajeFinal");
+
+  // ---- BOTÓN DEL JUEGO ----
+  const objetivo = document.getElementById("objetivo");
+
+  // ---- VARIABLES DEL JUEGO ----
+  let velocidad = 100;
+  let intervalo;
+
+  // ---- PANTALLA INICIO ----
+  btnSi.addEventListener("click", () => {
+    inicio.style.display = "none";
+    juego.style.display = "block";
+    iniciarJuego();
+  });
+
+  btnNo.addEventListener("click", () => {
+    mensaje.textContent = "¿SEGUROOO? 🥺💔";
+  });
+
+  // ---- MINI JUEGO ----
+function moverObjetivo() {
+  const anchoZona = zonaJuego.offsetWidth;
+  const altoZona = zonaJuego.offsetHeight;
+
+  const x = Math.random() * (anchoZona - 40);
+  const y = Math.random() * (altoZona - 40);
+
+  objetivo.style.left = x + "px";
+  objetivo.style.top = y + "px";
+}
+
+  
+
+  function iniciarJuego() {
+    moverObjetivo();
+    intervalo = setInterval(moverObjetivo, velocidad);
+  }
+
+  objetivo.addEventListener("mouseover", moverObjetivo);
+
+  objetivo.addEventListener("click", () => {
+    clearInterval(intervalo);
+    juego.style.display = "none";
+    premio.style.display = "block";
+  });
+
+  // ---- ELECCIÓN DE CITA ----
+  document.querySelectorAll(".cita").forEach(boton => {
+    boton.addEventListener("click", () => {
+      premio.style.display = "none";
+      cupon.style.display = "block";
+
+      mensajeFinal.textContent =
+`Felicidades al ingeniero más maravilloso del mundo 💘
+Has ganado: ${boton.textContent}
+📅 Fecha: 21/12/2025
+⏰ Hora: 07:00 AM
+Amarte es el mejor algoritmo que inventé.(Aplican términos y condiciones)`;
+    });
+  });
+
+});
+</script>
+
+
+
+</html>
